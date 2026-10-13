@@ -114,10 +114,10 @@ def validate_promocode(promo_code, event_id):
     if not promo_code.active:
         raise ValidationError("Invalid promo code")
 
-    now = timezone.now()
-    if now < promo_code.valid_from:
+    today = timezone.localdate()
+    if today < promo_code.valid_from:
         raise ValidationError("Promo code is not yet active")
-    if now > promo_code.valid_to:
+    if today > promo_code.valid_to:
         raise ValidationError("Promo code has expired")
 
     event = get_object_or_404(Event, id=event_id)
@@ -128,6 +128,5 @@ def validate_promocode(promo_code, event_id):
 
     return promo_code
     
-
 
 

@@ -85,20 +85,22 @@ const PromoCodeForm = () => {
   };
 
   const handleSubmit = async (event) => {
+    event.preventDefault();
+    const validFrom = formData.valid_from.slice(0, 10);
+    const validTo = formData.valid_to.slice(0, 10);
     const data = {
       code: formData.code.trim().toUpperCase(),
       discount: Number(formData.discount),
-      valid_from: formData.valid_from,
-      valid_to: formData.valid_to,
+      valid_from: validFrom,
+      valid_to: validTo,
       applicable_events: formData.applicable_events,
       active: formData.active,
     };
 
-    event.preventDefault();
     setSaving(true);
     setError("");
 
-    if (formData.valid_to < formData.valid_from) {
+    if (validTo < validFrom) {
       setError("Valid To must be on or after Valid From.");
       setSaving(false);
       return;
