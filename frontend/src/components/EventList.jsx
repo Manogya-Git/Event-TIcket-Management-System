@@ -1,9 +1,9 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { BASE_URL } from "../api";
 import EventCard from "./EventCard";
 
 const EventList = () => {
-  const BASE_URL = import.meta.env.VITE_DJANGO_BASE_URL;
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "event-ticket-backend": {
+      "root": "backend/TMS",
+      "framework": "django",
+      "buildCommand": "pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate"
+    },
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    { "source": "/admin/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/api/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/events/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/tickets/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/category/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/artists/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/venues/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/bookings/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/booking/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/contact/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/promocode/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/payments/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/media/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/static/(.*)", "destination": { "service": "event-ticket-backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
