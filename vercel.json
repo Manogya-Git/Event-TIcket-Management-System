@@ -1,18 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "event-ticket-backend": {
-      "root": "backend/TMS",
-      "framework": "django",
-      "buildCommand": "pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate"
-    },
-    "frontend": {
-      "root": "frontend",
-      "framework": "vite",
-      "rewrites": [{ "source": "/(.*)", "destination": "/" }]
-    }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
 }
